@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leading Effective Meetings: From Agenda to Action</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 260px;
+    height: 100vh;
+    overflow: auto;
+    background: white;
+    border-right: 1px solid #ddd;
+    padding: 25px;
+}
+
+.sidebar h2 {
+    color: #ff631e;
+    font-size: 22px;
+    margin-top: 0;
+}
+
+.sidebar a {
+    display: block;
+    margin: 12px 0;
+    color: #666;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a:focus {
+    color: #ff631e;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 260px;
+    background: white;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 55vh;
+    background: #2b2f36;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.overlay {
+    position: relative;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.62);
+    color: white;
+    padding: 35px;
+    border-radius: 10px;
+    max-width: 800px;
+}
+
+.overlay h1 {
+    line-height: 1.2;
+    margin-top: 0;
+}
+
+.hero-fallback-note {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #ffd5c2;
+}
+
+/* SECTIONS */
+.section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 45px 40px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.section h2 {
+    color: #ff631e;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.section h3 {
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+.section p {
+    margin: 10px 0;
+}
+
+.section ul,
+.section ol {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.section img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 15px 0;
+    display: block;
+}
+
+.img-fallback-card {
+    background: #fff8f5;
+    border: 1px dashed #ff631e;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 15px 0;
+    color: #444;
+}
+
+.img-fallback-card strong {
+    color: #ff631e;
+}
+
+/* INTEGRATED NOTES & FEEDBACK */
+.integrated-note {
+    background: #fafafa;
+    border-left: 4px solid #ff631e;
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 0 8px 8px 0;
+}
+
+.integrated-note p:first-child {
+    margin-top: 0;
+}
+
+.integrated-note p:last-child {
+    margin-bottom: 0;
+}
+
+/* BLOCKQUOTE & PRACTICE INPUT */
+blockquote {
+    border-left: 4px solid #ff631e;
+    background: #fff8f5;
+    margin: 15px 0;
+    padding: 12px 20px;
+    border-radius: 0 8px 8px 0;
+}
+
+textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    margin: 10px 0 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #ff631e;
+}
+
+/* INTERACTIVE BRANCHING & CHECK CONTROLS */
+.choice-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.btn-primary {
+    background: #ff631e;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background: #f5f5f5;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+    border-color: #ff631e;
+    color: #ff631e;
+}
+
+.branch-response,
+.assessment-feedback {
+    display: none;
+    background: #fff8f5;
+    border: 1px solid #ffd5c2;
+    border-left: 4px solid #ff631e;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+}
+
+.branch-response.active,
+.assessment-feedback.active {
+    display: block;
+}
+
+/* CHECKLIST */
+.checklist {
+    list-style: none;
+    padding-left: 0;
+}
+
+.checklist li {
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checklist input[type="checkbox"] {
+    accent-color: #ff631e;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* VIDEO */
+video {
+    display: block;
+    width: 100%;
+    min-height: 480px;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 12px;
+    background: #000;
+}
+
+/* INTERACTIVE ACTIVITIES (ACCORDIONS) */
+details {
+    background: #f5f5f5;
+    margin: 12px 0;
+    padding: 16px 20px;
+    border-radius: 8px;
+}
+
+summary {
+    cursor: pointer;
+    color: #ff631e;
+    font-weight: bold;
+}
+
+summary:focus {
+    outline: 2px solid #ff631e;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+details p {
+    margin-top: 12px;
+}
+
+.transcript-content {
+    text-align: justify;
+    line-height: 1.7;
+    padding-top: 12px;
+}
+
+.transcript-content p {
+    margin: 12px 0;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th {
+    background: #ff631e;
+    color: white;
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* FOOTER */
+footer {
+    background: #f5f5f5;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+footer h2 {
+    color: #ff631e;
+    margin-top: 0;
+}
+
+.footer-notes {
+    max-width: 820px;
+    margin: 22px auto 0 auto;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    padding: 20px 24px;
+}
+
+footer img {
+    max-width: 600px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px 20px;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        margin: 6px 14px 6px 0;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .hero {
+        min-height: 45vh;
+    }
+
+    .section {
+        padding: 30px 20px;
+    }
+
+    video {
+        min-height: 280px;
+        max-height: 60vh;
+    }
+
+    .transcript-content {
+        text-align: left;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="sidebar" aria-label="Course Menu">
+    <h2>Course Menu</h2>
+    <a href="#welcome">Welcome</a>
+    <a href="#objective">Learning Objective</a>
+    <a href="#why">Why Objectives Matter</a>
+    <a href="#video">Instructional Video</a>
+    <a href="#practice">Practice</a>
+    <a href="#branching">Branching Activity</a>
+    <a href="#roles">Participant Roles</a>
+    <a href="#followup">Follow-Up Actions</a>
+    <a href="#assessment">Assessment</a>
+</nav>
+
+<div class="main">
+
+    <section class="hero">
+        <img
+            src="assets/34_creative.jpg"
+            alt=""
+            aria-hidden="true"
+            class="hero-bg-img"
+            onerror="handleImageError(this, 'hero-img-fallback')">
+        <div class="overlay">
+            <h1>Leading Effective Meetings: From Agenda to Action</h1>
+            <p>Learn practical strategies for planning productive meetings that result in clear decisions, active participation, and actionable outcomes.</p>
+            <p id="hero-img-fallback" class="hero-fallback-note" style="display:none;">
+                Hero image not found at <code>assets/34_creative.jpg</code> — check that <code>index.html</code> and <code>assets/</code> are at the same level in your repository.
+            </p>
+        </div>
+    </section>
+
+    <section id="welcome" class="section">
+        <img
+            src="assets/elimina-el-texto-de-agenda.jpg"
+            alt="Meeting planning illustration"
+            onerror="handleImageError(this, 'welcome-img-fallback', 'assets/elimina-el-texto-de-agenda.jpg')">
+        <div id="welcome-img-fallback" class="img-fallback-card" style="display:none;">
+            <strong>Meeting Planning Visual:</strong> Clear agendas, defined objectives, and assigned next steps turn routine team check-ins into focused working sessions. <em>(Verify file in repository: <code>assets/elimina-el-texto-de-agenda.jpg</code>)</em>
+        </div>
+
+        <h2>Welcome</h2>
+        <p>Meetings are more productive when participants understand the purpose and expected outcome. One of the most important planning steps is creating a clear meeting objective.</p>
+        <p>In this lesson, you will learn how to identify weak meeting objectives and write objectives that communicate a specific outcome.</p>
+
+        <div class="integrated-note">
+            <p><strong>Planning Scope &amp; Workplace Context:</strong> This lesson focuses on <em>planning</em> a project review meeting—setting a clear objective, defining participant roles, and establishing concrete follow-up actions—distinct from facilitating a live meeting in real time, and recognizing that structured planning supports team execution without replacing broader workplace culture or policy changes.</p>
+        </div>
+    </section>
+
+    <section id="objective" class="section">
+        <h2>Learning Objective</h2>
+        <p>After completing this lesson, learners will be able to write a clear and actionable meeting objective that identifies the desired outcome of a meeting.</p>
+
+        <div class="integrated-note">
+            <p><strong>Outcome-Focused Planning:</strong> When revising meeting objectives, emphasize observable planning results—such as assigning roles and responsibilities or selecting concrete follow-up actions—rather than simply listing an agenda topic or general activity.</p>
+        </div>
+    </section>
+
+    <section id="why" class="section">
+        <h2>Why Meeting Objectives Matter</h2>
+        <p>Meeting objectives provide direction and help participants understand the purpose of the meeting. Without a clear objective, meetings often become unfocused, resulting in wasted time and unclear outcomes.</p>
+        <p>A strong meeting objective communicates what participants should accomplish by the end of the meeting.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Objective Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Weak Objective ❌</strong></td>
+                    <td>Discuss project progress. This objective is too vague and does not explain what participants should accomplish.</td>
+                </tr>
+                <tr>
+                    <td><strong>Effective Objective ✅</strong></td>
+                    <td>Review project progress and identify three actions that must be completed before Friday. This objective identifies a specific outcome and establishes a clear purpose for the meeting.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="video" class="section">
+        <h2>Instructional Video</h2>
+        <p>Watch the video below to learn how to identify and improve meeting objectives.</p>
+
+        <video controls preload="metadata" poster="assets/writing%20effective%20meeting.jpg">
+            <source src="assets/writing%20effective%20meeting.mp4" type="video/mp4">
+            <track
+                src="assets/ai-captions-1793674624749.vtt"
+                kind="subtitles"
+                srclang="en"
+                label="English"
+                default>
+        </video>
+
+        <details class="transcript">
+            <summary>Show Transcript</summary>
+            <div class="transcript-content">
+                <p><strong>Welcome everybody!</strong></p>
+
+                <p>In this lesson you will learn how to write effective meeting objectives and understand why they are essential for productive meetings.</p>
+
+                <p>So let's go ahead and let's learn about this. What are the objectives of this course? Well, by the end of this lesson you will be able to create meeting objectives that clearly communicate what participants should accomplish before the meeting ends so you will be an expert making meetings.</p>
+
+                <p>So, the first thing that we need to ask to ourselves is why objectives matter. Well, meeting objectives provide direction and focus. When participants understand the purpose of a meeting, they are more likely to contribute effectively and achieve meaningful results, and that's what we want. What happens if we don't have objectives? Well, the discussion is unfocused, the outcomes are unclear, and the meetings are wasting participants' time.</p>
+
+                <p>But what happens when we have objectives, we have a clear purpose, stronger outcomes that everyone understands. An actionable objective is the north star we need to keep conversations on track and make it easy to measure success at the end.</p>
+
+                <p>So let's see a weak example: <em>Discuss project progress.</em> This subject is weak because it only identifies a discussion topic. It does not explain what participants should accomplish during the meeting, so it lacks specificity. No action or decision is stated; it is hard to prepare for or measure success.</p>
+
+                <p>Let's see this strong example: <em>Review project progress and identify three actions that must be completed before Friday.</em> This objective is more effective because it communicates a specific outcome. Participants know exactly what they are expected to accomplish.</p>
+
+                <p>So what are the characteristics of an effective objective? Effective meeting objectives focus on outcomes rather than topics. They are specific, actionable, and help participants understand the expected result of the meeting. So it is important to communicate expectations, include roles, deadlines, or criteria for success when relevant.</p>
+
+                <p>Now let's apply what you have learned. Rewrite the objective so that it focuses on a specific outcome rather than a general discussion topic. Let's take the weak example: <em>Discuss communication issues.</em> After completing your response, compare it with the model answer provided in the lesson.</p>
+
+                <p>Remember these questions are going to help you: what participants should accomplish, what action should result, and what decisions should be made. After you have done that, you can check the model example and see if you were right or wrong, and after that, let's see the next step to continue with this course.</p>
+            </div>
+        </details>
+    </section>
+
+    <section id="practice" class="section">
+        <h2>Practice</h2>
+        <p>Rewrite the following meeting objective:</p>
+        <blockquote>
+            <strong>Discuss communication issues.</strong>
+        </blockquote>
+        <p>Think about how you can make the objective more specific and action-oriented. Write your response below before comparing it with the model answer:</p>
+
+        <textarea placeholder="Write your revised meeting objective here..."></textarea>
+
+        <h3>Feedback</h3>
+
+        <details>
+            <summary>Model Response</summary>
+            <p>Identify two communication challenges affecting the team and agree on one action to address each challenge.</p>
+        </details>
+
+        <details>
+            <summary>Why This Works</summary>
+            <p>This objective is stronger because it focuses on a specific outcome rather than a general discussion topic. Participants know exactly what they are expected to accomplish during the meeting. The objective also encourages accountability by requiring a clear action before the meeting concludes.</p>
+        </details>
+
+        <details>
+            <summary>Success Criteria</summary>
+            <p>The revised objective should:</p>
+            <ul>
+                <li>Identify a specific outcome.</li>
+                <li>Clearly communicate the purpose of the meeting.</li>
+                <li>Describe what participants should accomplish before the meeting ends.</li>
+                <li>Be actionable and measurable.</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>Reflection Questions</summary>
+            <p>After reviewing the model response, compare it with your own revision. Ask yourself:</p>
+            <ul>
+                <li>Did I identify a specific outcome?</li>
+                <li>Did I explain what participants should accomplish?</li>
+                <li>Is my objective actionable?</li>
+            </ul>
+        </details>
+    </section>
+
+    <section id="branching" class="section">
+        <h2>Branching Practice Activity</h2>
+        <p>In this activity, you will apply what you learned about effective meeting planning. Review the meeting plans, make decisions, and evaluate the consequences of each choice before completing the final assessment.</p>
+        <p><strong>Scenario:</strong> You are planning a project review meeting for your team. Two meeting plans have been proposed. Review both plans carefully before making a decision, and state your reason for selecting the stronger plan.</p>
+
+        <details>
+            <summary>Plan A</summary>
+            <h3>Agenda</h3>
+            <ul>
+                <li>Project Update</li>
+                <li>Open Discussion</li>
+                <li>Questions</li>
+            </ul>
+            <h3>Issues</h3>
+            <ul>
+                <li>No participant roles assigned.</li>
+                <li>No follow-up actions identified.</li>
+                <li>No clear expected outcome.</li>
+            </ul>
+        </details>
+
+        <details>
+            <summary>Plan B</summary>
+            <h3>Agenda</h3>
+            <ul>
+                <li>Review project progress</li>
+                <li>Identify project risks</li>
+                <li>Assign follow-up actions</li>
+            </ul>
+            <h3>Participant Roles</h3>
+            <ul>
+                <li><strong>Facilitator (Project Manager):</strong> Guides the discussion, keeps the meeting focused on the objective, and leads the progress and risk review.</li>
+                <li><strong>Recorder (Team Lead):</strong> Documents decisions, action items, and deadlines during the meeting, and distributes notes by Friday.</li>
+                <li><strong>Participants (Team Members):</strong> Provide status updates, discuss solutions, and complete assigned follow-up actions.</li>
+            </ul>
+            <h3>Expected Outcome</h3>
+            <p>Participants leave the meeting with a clear review of project progress and risks, assigned responsibilities, and documented follow-up actions with owners and deadlines.</p>
+        </details>
+
+        <h3>Choose a Plan &amp; Follow-Up Path</h3>
+        <div class="choice-buttons" role="group" aria-label="Choose Plan A or Plan B">
+            <button type="button" class="btn-secondary" onclick="selectBranch('A')">Choose Plan A</button>
+            <button type="button" class="btn-primary" onclick="selectBranch('B')">Choose Plan B</button>
+        </div>
+
+        <div id="branch-feedback" class="branch-response" aria-live="polite"></div>
+
+        <textarea placeholder="State which plan you choose and give your reason for why it is more effective..."></textarea>
+
+        <h3>Knowledge Check</h3>
+        <p>Which meeting plan is more effective?</p>
+
+        <details>
+            <summary>View Answer</summary>
+            <p><strong>✅ Plan B</strong></p>
+            <p>Plan B provides clear participant roles, expected outcomes, and follow-up actions rather than simply adding discussion time or agenda items. These structural elements improve accountability and meeting effectiveness.</p>
+        </details>
+    </section>
+
+    <section id="roles" class="section">
+        <h2>Participant Roles</h2>
+        <p>Effective meetings require clearly defined participant roles. Clearly defined roles improve accountability and help meetings remain organized and productive.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Responsibilities</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Facilitator</td>
+                    <td>Guides the discussion. Keeps the meeting focused on the objective.</td>
+                </tr>
+                <tr>
+                    <td>Recorder</td>
+                    <td>Documents decisions, action items, and deadlines.</td>
+                </tr>
+                <tr>
+                    <td>Participants</td>
+                    <td>Contribute information, discuss solutions, and complete assigned follow-up actions.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="followup" class="section">
+        <h2>Follow-Up Actions</h2>
+        <p>Effective meetings should end with clear follow-up actions. Specific follow-up actions help ensure that meeting decisions lead to results.</p>
+
+        <ul class="checklist">
+            <li><input type="checkbox" id="chk1"><label for="chk1">Identify a specific task</label></li>
+            <li><input type="checkbox" id="chk2"><label for="chk2">Name the person responsible</label></li>
+            <li><input type="checkbox" id="chk3"><label for="chk3">Include a completion date</label></li>
+        </ul>
+
+        <img
+            src="assets/Example-✅-Team-Lead-will.jpg"
+            alt="Follow-up action examples"
+            onerror="handleImageError(this, 'followup-img-fallback', 'assets/Example-%E2%9C%85-Team-Lead-will.jpg')">
+        <div id="followup-img-fallback" class="img-fallback-card" style="display:none;">
+            <strong>Follow-Up Action Example:</strong> <em>“Team Lead will distribute meeting notes by Friday; Project Manager will review progress during next week's meeting.”</em> Each item specifies a clear action, a named owner, and a due date. <em>(Verify file in repository: <code>assets/Example-✅-Team-Lead-will.jpg</code>)</em>
+        </div>
+    </section>
+
+    <section id="assessment" class="section">
+        <h2>Closing Assessment</h2>
+        <p>Review the meeting plan below (different from the earlier demonstration example):</p>
+        <ul>
+            <li>Discuss communication issues</li>
+            <li>Team updates</li>
+        </ul>
+        <p>No participant roles are assigned. No follow-up actions are included.</p>
+
+        <h3>Your Task</h3>
+        <ol>
+            <li>Identify one weakness in the meeting plan.</li>
+            <li>Revise the meeting plan.</li>
+            <li>Explain how your revision improves meeting effectiveness.</li>
+        </ol>
+
+        <textarea id="assessment-input" placeholder="Write your assessment response here (include a weakness, revised objective, roles, specific follow-up actions with owner and date, and an explanation of why it improves effectiveness)..."></textarea>
+
+        <button type="button" class="btn-primary" onclick="evaluateAssessment()">Check Draft Against Criteria</button>
+
+        <div id="assessment-feedback" class="assessment-feedback" aria-live="polite"></div>
+
+        <div class="integrated-note">
+            <p><strong>Evaluation Criteria &amp; Performance Comparison:</strong></p>
+            <ul>
+                <li><strong>Criteria:</strong> (1) Identifies a specific weakness in the original plan, (2) states a clear, outcome-focused meeting objective, (3) assigns participant roles and responsibilities, (4) defines concrete follow-up actions with a named person responsible and completion date, and (5) explains how the revision improves meeting effectiveness.</li>
+                <li><strong>Successful Response:</strong> Identifies the vague objective and missing roles/follow-ups, sets a clear outcome (e.g., identify two communication bottlenecks and agree on one action per issue), assigns Facilitator/Recorder/Participant roles, specifies concrete follow-ups (e.g., <em>Team Lead will distribute meeting notes by Friday; Project Manager will review progress during next week's meeting</em>), and explains why this structure supports accountability.</li>
+                <li><strong>Polished but Incomplete Response (Missing Essential Evidence):</strong> Writes a neat plan with an objective and roles, or leaves out follow-up actions (task, owner, due date) and gives only a generic explanation such as <em>“This makes the meeting more effective”</em> or <em>“The revised plan is clearer.”</em> That explanation does not show how specific planning elements drive outcomes, and self-assessment alone has limits when learners overlook missing evidence without checking each criterion directly.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Lesson Complete</h2>
+        <p>Thank you for completing the lesson.</p>
+
+        <div class="footer-notes">
+            <p>Thank you for the thoughtful feedback and guidance throughout this project. Highlighting the value of having learners revise and justify changes to a meeting plan—alongside clear structure, practical examples, accessible navigation, and reliable public access—helps guide continued improvements to the learning experience.</p>
+        </div>
+
+        <img src="assets/i-want-the-computer-much-b.jpg" alt="Lesson complete illustration">
+    </footer>
+
+</div>
+
+<script>
+function handleImageError(imgEl, fallbackId, retrySrc) {
+    if (retrySrc && imgEl.dataset.retried !== "true") {
+        imgEl.dataset.retried = "true";
+        imgEl.src = retrySrc;
+        return;
+    }
+    imgEl.style.display = "none";
+    var fallback = document.getElementById(fallbackId);
+    if (fallback) {
+        fallback.style.display = "block";
+    }
+}
+
+function selectBranch(plan) {
+    var box = document.getElementById("branch-feedback");
+    box.classList.add("active");
+
+    if (plan === "A") {
+        box.innerHTML =
+            "<p><strong>Path A — Unstructured Meeting Consequence:</strong> Choosing Plan A leaves the meeting without a defined outcome, clear roles, or documented follow-up actions. Simply adding more open discussion time or extra agenda items does not fix missing accountability.</p>" +
+            "<p><strong>Follow-Up Question:</strong> If you used Plan A, how would participants know what decision to reach or who owns next steps afterward? Compare how Plan B addresses this gap.</p>";
+    } else {
+        box.innerHTML =
+            "<p><strong>Path B — Structured Meeting Advantage:</strong> Plan B is more effective because it pairs focused agenda items with clear participant roles (Facilitator, Recorder, Participants), a concrete expected outcome, and follow-up actions with owners and deadlines.</p>" +
+            "<p><strong>Follow-Up Question:</strong> Which element in Plan B—the defined roles, the expected outcome, or the follow-up structure—most prevents the meeting from drifting, and why?</p>";
+    }
+}
+
+function evaluateAssessment() {
+    var text = document.getElementById("assessment-input").value.trim();
+    var box = document.getElementById("assessment-feedback");
+    box.classList.add("active");
+
+    if (!text) {
+        box.innerHTML = "<p><strong>Draft Check:</strong> Enter your revised plan and explanation above first, then check it against the criteria.</p>";
+        return;
+    }
+
+    var lower = text.toLowerCase();
+    var hasWeakness = /weak|vague|missing|no roles|no follow|unclear|lack/.test(lower);
+    var hasRoles = /facilitator|recorder|participant|role|lead|manager|member/.test(lower);
+    var hasFollowUp = /follow-up|follow up|action|deadline|by friday|due|date|owner|responsible|will distribute|will review/.test(lower);
+    var hasGenericOnly = (lower.includes("makes the meeting more effective") || lower.includes("plan is clearer")) && !/because|accountability|ensures|tracks|prevents|aligns/.test(lower);
+
+    var notes = [];
+    if (!hasWeakness) notes.push("Make sure you explicitly state a specific weakness in the original plan.");
+    if (!hasRoles) notes.push("Specify who facilitates, records decisions, and participates.");
+    if (!hasFollowUp) notes.push("Include concrete follow-up actions naming who is responsible and when it is due.");
+    if (hasGenericOnly) notes.push("Avoid relying only on generic statements like “makes the meeting more effective” or “the revised plan is clearer”—explain how specific elements improve outcomes.");
+
+    if (notes.length === 0 && text.length >= 90) {
+        box.innerHTML =
+            "<p><strong>Draft Check — Strong Alignment:</strong> Your response addresses key planning components and provides reasoning. Double-check that your objective states a concrete outcome and that each follow-up item names both a person responsible and a completion date.</p>";
+    } else {
+        var listItems = notes.length
+            ? "<ul><li>" + notes.join("</li><li>") + "</li></ul>"
+            : "<p>Expand your revision and explanation so each planning element and its impact on accountability is clearly stated.</p>";
+
+        box.innerHTML =
+            "<p><strong>Draft Check — Areas to Strengthen (Polished-but-Incomplete Guard):</strong></p>" +
+            listItems +
+            "<p><em>Self-assessment reminder:</em> A neat plan without concrete follow-ups or specific reasoning can still miss essential evidence unless verified against all five criteria.</p>";
+    }
+}
+</script>
+
+</body>
+</html>
